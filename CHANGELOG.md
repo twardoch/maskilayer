@@ -32,24 +32,29 @@
 ### Major Release - MVP v1.0
 
 - **Core Logic (`maskilayer.py`):**
+
   - Consolidated image and mask loading functions (`arr_from_layer`, `arr_from_mask`) to reduce redundancy
   - Improved robustness of `normalize_mask_arr` by handling potential division-by-zero errors when processing flat or near-flat masks
   - Enhanced error handling throughout the compositing pipeline
-  
+
 - **CLI (`__main__.py`):**
+
   - Fixed a bug in `smask` (save mask path) argument handling where providing no path could lead to an error
   - Improved argument validation and user feedback
-  
+
 - **Documentation:**
+
   - Simplified `CONTRIBUTING.md` to better suit the MVP stage of the project
   - Updated README with clearer examples and use cases
-  
+
 - **CI/CD:**
+
   - Added GitHub Actions workflow for automated testing
   - Updated workflow to install `tox` and use it for running tests
   - Added support for Python 3.11 and 3.12
 
 - **General Improvements:**
+
   - Streamlined codebase for better maintainability
   - Enhanced logging with rich formatting
   - Improved async image writing performance

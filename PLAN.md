@@ -7,6 +7,7 @@ Maskilayer has reached MVP v1.0 status with core functionality for image composi
 ## Current State Analysis
 
 ### Strengths
+
 - **Core Functionality**: Robust image compositing with mask support
 - **Flexible Masking**: Support for multiple masks, inverted masks, and normalization
 - **Modern Python**: Uses Python 3.11+ features and async I/O
@@ -14,12 +15,13 @@ Maskilayer has reached MVP v1.0 status with core functionality for image composi
 - **CI/CD**: Basic GitHub Actions workflow in place
 
 ### Areas for Improvement
+
 1. **Testing**: No actual test implementations despite test infrastructure
-2. **Error Handling**: Limited validation and user-friendly error messages
-3. **Performance**: Potential optimizations for large images
-4. **Documentation**: API documentation and advanced usage examples needed
-5. **Distribution**: Docker support and platform-specific optimizations missing
-6. **Features**: Additional compositing modes and batch processing capabilities
+1. **Error Handling**: Limited validation and user-friendly error messages
+1. **Performance**: Potential optimizations for large images
+1. **Documentation**: API documentation and advanced usage examples needed
+1. **Distribution**: Docker support and platform-specific optimizations missing
+1. **Features**: Additional compositing modes and batch processing capabilities
 
 ## Phase 1: Foundation Strengthening (2-3 weeks)
 
@@ -28,6 +30,7 @@ Maskilayer has reached MVP v1.0 status with core functionality for image composi
 **Objective**: Achieve >90% code coverage with meaningful tests
 
 **Implementation Details**:
+
 - Create unit tests for each function in `maskilayer.py`
 - Add integration tests for CLI commands
 - Include edge case testing (empty masks, single-pixel images, huge images)
@@ -35,6 +38,7 @@ Maskilayer has reached MVP v1.0 status with core functionality for image composi
 - Add performance benchmarks
 
 **File Structure**:
+
 ```
 tests/
 ├── unit/
@@ -55,6 +59,7 @@ tests/
 **Objective**: Provide clear, actionable error messages
 
 **Implementation Details**:
+
 - Add input validation for file paths and formats
 - Implement dimension mismatch detection with helpful suggestions
 - Create custom exception classes for different error types
@@ -62,6 +67,7 @@ tests/
 - Validate image format compatibility (RGB, RGBA, grayscale)
 
 **Code Example**:
+
 ```python
 class MaskilayerError(Exception):
     """Base exception for maskilayer"""
@@ -85,6 +91,7 @@ class InvalidMaskError(MaskilayerError):
 **Objective**: Complete type coverage and comprehensive docstrings
 
 **Implementation Details**:
+
 - Add comprehensive type hints throughout the codebase
 - Generate API documentation using Sphinx
 - Create detailed docstrings with examples
@@ -98,6 +105,7 @@ class InvalidMaskError(MaskilayerError):
 **Objective**: Handle large images efficiently
 
 **Implementation Details**:
+
 - Implement chunked processing for images larger than available RAM
 - Add memory usage monitoring and warnings
 - Optimize numpy operations for memory efficiency
@@ -105,6 +113,7 @@ class InvalidMaskError(MaskilayerError):
 - Add option for lower precision processing (float32 vs float64)
 
 **Code Concept**:
+
 ```python
 def process_large_image_chunked(
     background: Path,
@@ -121,6 +130,7 @@ def process_large_image_chunked(
 **Objective**: Utilize multi-core systems effectively
 
 **Implementation Details**:
+
 - Parallelize mask normalization for multiple masks
 - Implement concurrent chunk processing
 - Add GPU acceleration option (via CuPy or similar)
@@ -132,6 +142,7 @@ def process_large_image_chunked(
 **Objective**: Reduce redundant computations
 
 **Implementation Details**:
+
 - Cache normalized masks when processing multiple images
 - Implement smart format detection to avoid unnecessary conversions
 - Optimize file I/O with memory mapping for large files
@@ -144,6 +155,7 @@ def process_large_image_chunked(
 **Objective**: Support professional compositing workflows
 
 **Implementation Details**:
+
 - Add blend modes (multiply, screen, overlay, soft light, etc.)
 - Implement alpha compositing with transparency support
 - Add feathering/blur options for mask edges
@@ -151,6 +163,7 @@ def process_large_image_chunked(
 - Implement color space aware compositing
 
 **API Example**:
+
 ```python
 comp_images(
     background=bg_path,
@@ -169,6 +182,7 @@ comp_images(
 **Objective**: Enable efficient processing of multiple images
 
 **Implementation Details**:
+
 - Create configuration file support (YAML/JSON)
 - Implement directory watching for automated processing
 - Add template system for output naming
@@ -176,6 +190,7 @@ comp_images(
 - Progress tracking for batch operations
 
 **Configuration Example**:
+
 ```yaml
 # maskilayer_batch.yaml
 jobs:
@@ -193,6 +208,7 @@ jobs:
 **Objective**: Provide real-time feedback for parameter tuning
 
 **Implementation Details**:
+
 - Add preview mode with lower resolution processing
 - Implement interactive parameter adjustment
 - Create GUI preview window (optional dependency)
@@ -206,6 +222,7 @@ jobs:
 **Objective**: Simplify deployment across platforms
 
 **Implementation Details**:
+
 - Create multi-stage Dockerfile for minimal image size
 - Add docker-compose for development environment
 - Implement health checks and monitoring endpoints
@@ -213,6 +230,7 @@ jobs:
 - Add container registry integration
 
 **Dockerfile Example**:
+
 ```dockerfile
 # Build stage
 FROM python:3.11-slim as builder
@@ -237,6 +255,7 @@ ENTRYPOINT ["maskilayer"]
 **Objective**: Native installation experience
 
 **Implementation Details**:
+
 - Create Windows installer (MSI)
 - Build macOS .app bundle
 - Generate Linux packages (deb, rpm, snap)
@@ -248,6 +267,7 @@ ENTRYPOINT ["maskilayer"]
 **Objective**: Enable serverless and cloud workflows
 
 **Implementation Details**:
+
 - Create AWS Lambda deployment package
 - Add S3/Azure Blob/GCS support for file I/O
 - Implement REST API wrapper
@@ -261,6 +281,7 @@ ENTRYPOINT ["maskilayer"]
 **Objective**: Enable community extensions
 
 **Implementation Details**:
+
 - Design plugin API for custom blend modes
 - Create mask generator plugin interface
 - Implement plugin discovery and loading
@@ -268,6 +289,7 @@ ENTRYPOINT ["maskilayer"]
 - Create plugin development kit
 
 **Plugin Example**:
+
 ```python
 from maskilayer.plugins import MaskGenerator, register_plugin
 
@@ -283,6 +305,7 @@ class EdgeDetectMaskGenerator(MaskGenerator):
 **Objective**: Seamless integration with popular tools
 
 **Implementation Details**:
+
 - Create Photoshop plugin
 - Add GIMP extension
 - Implement Blender node
@@ -294,6 +317,7 @@ class EdgeDetectMaskGenerator(MaskGenerator):
 **Objective**: Lower barrier to entry
 
 **Implementation Details**:
+
 - Create video tutorials
 - Write cookbook with common recipes
 - Develop interactive jupyter notebooks
@@ -303,47 +327,55 @@ class EdgeDetectMaskGenerator(MaskGenerator):
 ## Implementation Priorities
 
 ### Critical Path (Must Have)
+
 1. Comprehensive test suite
-2. Enhanced error handling
-3. Basic performance optimizations
-4. Docker support
+1. Enhanced error handling
+1. Basic performance optimizations
+1. Docker support
 
 ### High Priority (Should Have)
+
 1. Advanced compositing modes
-2. Batch processing
-3. Type hints and documentation
-4. Memory optimization
+1. Batch processing
+1. Type hints and documentation
+1. Memory optimization
 
 ### Medium Priority (Nice to Have)
+
 1. Platform packages
-2. Cloud integration
-3. Interactive preview
-4. Plugin architecture
+1. Cloud integration
+1. Interactive preview
+1. Plugin architecture
 
 ### Low Priority (Future Consideration)
+
 1. GPU acceleration
-2. Integration libraries
-3. Educational resources
-4. Telemetry system
+1. Integration libraries
+1. Educational resources
+1. Telemetry system
 
 ## Success Metrics
 
 1. **Code Quality**
+
    - Test coverage > 90%
    - Type hint coverage 100%
    - Zero critical security issues
 
-2. **Performance**
+1. **Performance**
+
    - 2x faster processing for large images
    - 50% less memory usage for 4K+ images
    - Support for 16K resolution images
 
-3. **Adoption**
+1. **Adoption**
+
    - 10x increase in GitHub stars
    - 1000+ monthly PyPI downloads
    - Active community contributions
 
-4. **User Satisfaction**
+1. **User Satisfaction**
+
    - < 5% error rate in production
    - Average issue resolution < 48 hours
    - Positive user feedback score > 4.5/5
@@ -351,16 +383,19 @@ class EdgeDetectMaskGenerator(MaskGenerator):
 ## Risk Mitigation
 
 1. **Backward Compatibility**
+
    - Maintain v1.x API compatibility
    - Provide migration guides
    - Deprecation warnings for 2 versions
 
-2. **Performance Regression**
+1. **Performance Regression**
+
    - Automated performance benchmarks
    - A/B testing for optimizations
    - Rollback procedures
 
-3. **Scope Creep**
+1. **Scope Creep**
+
    - Regular milestone reviews
    - Feature flags for experimental features
    - Community feedback loops

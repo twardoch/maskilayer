@@ -61,7 +61,7 @@ def main(
         output=out,
         masks=normalize_paths(masks),
         invert_masks=normalize_paths(imasks),
-        save_mask=save_mask_for_comp_images, # Pass the Path object or None
+        save_mask=save_mask_for_comp_images,  # Pass the Path object or None
         normalize_level=int(norm),
         verbose=verbose,
         fast=fast,

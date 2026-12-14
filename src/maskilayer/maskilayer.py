@@ -73,7 +73,10 @@ def normalize_mask_arr(mask: np.ndarray, level: float, idx: int = 0) -> np.ndarr
     log(f"Normalizing mask {idx} level [blue]{level}[/]", 1)
 
     mask_min_orig, mask_max_orig = mask.min(), mask.max()
-    log(f"Mask {idx} original range: [blue]{mask_min_orig:.2f} - {mask_max_orig:.2f}[/]", 2)
+    log(
+        f"Mask {idx} original range: [blue]{mask_min_orig:.2f} - {mask_max_orig:.2f}[/]",
+        2,
+    )
 
     # Initial normalization to 0-1 range
     if (mask_max_orig - mask_min_orig) > np.finfo(float).eps:
@@ -118,7 +121,10 @@ def normalize_mask_arr(mask: np.ndarray, level: float, idx: int = 0) -> np.ndarr
 
     # Final normalization to 0-1 range
     mask_min_final, mask_max_final = mask.min(), mask.max()
-    log(f"Mask {idx} final range before re-stretch: [blue]{mask_min_final:.2f} - {mask_max_final:.2f}[/]", 2)
+    log(
+        f"Mask {idx} final range before re-stretch: [blue]{mask_min_final:.2f} - {mask_max_final:.2f}[/]",
+        2,
+    )
 
     if (mask_max_final - mask_min_final) > np.finfo(float).eps:
         mask = (mask - mask_min_final) / (mask_max_final - mask_min_final)
@@ -130,7 +136,6 @@ def normalize_mask_arr(mask: np.ndarray, level: float, idx: int = 0) -> np.ndarr
         # However, making it 0 is consistent with (X-min)/(max-min) when max-min=0 and X=min.
         # Let's choose to preserve the value if it's flat here.
         mask.fill(mask_min_final)
-
 
     return mask
 
